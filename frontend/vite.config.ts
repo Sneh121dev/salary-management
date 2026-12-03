@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api': 'http://localhost:3000',
+      '/api': `http://127.0.0.1:${process.env.API_PORT ?? 3000}`,
     },
   },
   test: {

@@ -9,6 +9,7 @@ across 12 countries and answer "how do we pay people?" from one screen.
   min/median/average/max in **local currency**; department headcount and average pay (USD).
 
 Requirements, assumptions and scope decisions: [`docs/requirements.md`](docs/requirements.md).
+Step-by-step run and test guide (manual checklist + automated tests): [`docs/how-to-run-and-test.md`](docs/how-to-run-and-test.md).
 
 ## Stack
 
@@ -36,6 +37,8 @@ npm install
 npm run dev
 ```
 
+Or start both at once from the project root: `bin/dev` (use `FRONTEND_PORT=5180 bin/dev` if 5173 is taken).
+
 If PostgreSQL is not on the default port, set `PGPORT` (for example `export PGPORT=5433`).
 
 ## Tests and checks
@@ -45,7 +48,7 @@ cd backend  && bundle exec rspec && bundle exec rubocop
 cd frontend && npm test && npm run typecheck && npm run lint
 ```
 
-Both suites are deterministic and need no network: 64 backend examples (~1s), 22 frontend tests (~3s).
+Both suites are deterministic and need no network: 66 backend examples (~1s), 22 frontend tests (~3s).
 Insight specs assert against figures worked out by hand from a small fixture.
 
 ## API
