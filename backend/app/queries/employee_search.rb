@@ -20,7 +20,7 @@ class EmployeeSearch
   end
 
   def results
-    scope.order(@sort => @direction, id: :asc).offset((page - 1) * per_page).limit(per_page)
+    scope.order(order_clause, id: :asc).offset((page - 1) * per_page).limit(per_page)
   end
 
   def total
@@ -32,6 +32,14 @@ class EmployeeSearch
   end
 
   private
+
+  # Salaries are in different currencies, so compare them by USD equivalent.
+  def order_clause
+    return { @sort => @direction } unless @sort == "annual_salary"
+
+    Arel.sql("#{Country.usd_sql} #{@direction.to_s.upcase}")
+  end
+
 
   def scope
     relation = Employee.all

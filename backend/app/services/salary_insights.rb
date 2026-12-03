@@ -84,14 +84,8 @@ class SalaryInsights
     { min_salary: money(min), max_salary: money(max), average_salary: money(avg), median_salary: money(median) }
   end
 
-  # SQL expression converting annual_salary to USD using the fixed rate table.
   def usd_salary
-    @usd_salary ||= begin
-      cases = Country.all.map do |country|
-        "WHEN #{Employee.connection.quote(country.code)} THEN #{country.usd_rate.to_s("F")}::numeric"
-      end
-      "(annual_salary * CASE country_code #{cases.join(' ')} END)"
-    end
+    @usd_salary ||= Country.usd_sql
   end
 
   def money(value)
