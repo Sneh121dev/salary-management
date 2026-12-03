@@ -31,6 +31,14 @@ class Country
     ALL.keys
   end
 
+  # SQL expression converting a local-currency column to USD with the fixed rates.
+  def self.usd_sql(column = "annual_salary", country_column = "country_code")
+    cases = all.map do |country|
+      "WHEN #{ActiveRecord::Base.connection.quote(country.code)} THEN #{country.usd_rate.to_s("F")}::numeric"
+    end
+    "(#{column} * CASE #{country_column} #{cases.join(" ")} END)"
+  end
+
   def to_usd(amount)
     BigDecimal(amount.to_s) * usd_rate
   end

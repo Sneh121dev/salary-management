@@ -25,6 +25,13 @@ RSpec.describe Country do
     end
   end
 
+  describe ".usd_sql" do
+    it "converts the salary column to USD in SQL" do
+      create(:employee, country_code: "IN", annual_salary: 1_000_000)
+      expect(Employee.pick(Arel.sql(Country.usd_sql))).to eq(12_000)
+    end
+  end
+
   describe "#to_usd" do
     it "converts a local amount to USD using the fixed rate" do
       expect(Country.find("US").to_usd(100_000)).to eq(100_000)

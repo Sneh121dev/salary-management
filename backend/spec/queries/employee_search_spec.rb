@@ -31,7 +31,12 @@ RSpec.describe EmployeeSearch do
   it "sorts by salary, hire date and name in either direction" do
     expect(names(sort: "hire_date", direction: "desc")).to eq([ "Bob Jones", "Carol White", "Alice Smith" ])
     expect(names(sort: "full_name", direction: "desc")).to eq([ "Carol White", "Bob Jones", "Alice Smith" ])
-    expect(names(sort: "annual_salary", direction: "asc")).to eq([ "Carol White", "Alice Smith", "Bob Jones" ])
+    expect(names(sort: "annual_salary", direction: "asc")).to eq([ "Bob Jones", "Carol White", "Alice Smith" ])
+  end
+
+  it "sorts salary by USD equivalent so currencies compare fairly" do
+    # Bob: 2,000,000 INR = 24,000 USD; Carol 90,000 USD; Alice 120,000 USD
+    expect(names(sort: "annual_salary", direction: "desc")).to eq([ "Alice Smith", "Carol White", "Bob Jones" ])
   end
 
   it "ignores unknown sort columns and directions" do
