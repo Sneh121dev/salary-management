@@ -1,0 +1,20 @@
+# Connection settings for local development come from the standard libpq
+# environment variables (PGHOST, PGPORT, PGUSER, PGPASSWORD) so each developer
+# can point at their own Postgres without editing this file.
+# In production, DATABASE_URL takes precedence over everything below.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: salary_management_development
+
+test:
+  <<: *default
+  database: salary_management_test
+
+production:
+  <<: *default
+  database: salary_management_production
