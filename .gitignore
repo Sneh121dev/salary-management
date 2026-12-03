@@ -1,0 +1,8 @@
+# Assessment brief (client document, not part of the solution)
+*.docx
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
