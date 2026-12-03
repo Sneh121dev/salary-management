@@ -1,0 +1,17 @@
+# Supported countries and fixed USD conversion rates.
+# Rates are deliberately static so insight figures are reproducible and testable.
+# usd_rate = how many USD one unit of local currency is worth.
+rates_version: "2026-01-01"
+countries:
+  US: { name: United States,  currency: USD, usd_rate: "1.0" }
+  GB: { name: United Kingdom, currency: GBP, usd_rate: "1.27" }
+  DE: { name: Germany,        currency: EUR, usd_rate: "1.09" }
+  FR: { name: France,         currency: EUR, usd_rate: "1.09" }
+  NL: { name: Netherlands,    currency: EUR, usd_rate: "1.09" }
+  IN: { name: India,          currency: INR, usd_rate: "0.012" }
+  CA: { name: Canada,         currency: CAD, usd_rate: "0.74" }
+  AU: { name: Australia,      currency: AUD, usd_rate: "0.66" }
+  SG: { name: Singapore,      currency: SGD, usd_rate: "0.74" }
+  JP: { name: Japan,          currency: JPY, usd_rate: "0.0067" }
+  BR: { name: Brazil,         currency: BRL, usd_rate: "0.20" }
+  MX: { name: Mexico,         currency: MXN, usd_rate: "0.058" }
