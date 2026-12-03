@@ -1,0 +1,22 @@
+.git/
+**/.gitignore
+*.docx
+docs/
+
+# Backend
+backend/.bundle
+backend/.env*
+backend/config/master.key
+backend/config/credentials/*.key
+backend/log/*
+backend/tmp/*
+backend/storage/*
+backend/app/frontend/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+
+Dockerfile*
+.dockerignore
